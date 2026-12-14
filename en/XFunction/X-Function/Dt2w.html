@@ -1,0 +1,181 @@
+<h1 class="firstHeading">2.2.3.15 dt2w</h1><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1 tocsection-1"><a href="#Menu_Information"><span class="tocnumber">1</span> <span class="toctext">Menu Information</span></a></li>
+<li class="toclevel-1 tocsection-2"><a href="#Brief_Information"><span class="tocnumber">2</span> <span class="toctext">Brief Information</span></a></li>
+<li class="toclevel-1 tocsection-3"><a href="#Additional_Information"><span class="tocnumber">3</span> <span class="toctext">Additional Information</span></a></li>
+<li class="toclevel-1 tocsection-4"><a href="#Command_Line_Usage"><span class="tocnumber">4</span> <span class="toctext">Command Line Usage</span></a></li>
+<li class="toclevel-1 tocsection-5"><a href="#Variables"><span class="tocnumber">5</span> <span class="toctext">Variables</span></a></li>
+<li class="toclevel-1 tocsection-6"><a href="#Description"><span class="tocnumber">6</span> <span class="toctext">Description</span></a></li>
+<li class="toclevel-1 tocsection-7"><a href="#Related_X-Functions"><span class="tocnumber">7</span> <span class="toctext">Related X-Functions</span></a></li>
+</ul>
+</div>
+
+<h2><a name="Menu_Information"></a><span class="mw-headline">Menu Information</span></h2>
+<p>New Summary Sheet (Click on the icon of an XY data table and select <b>Summary Data</b>)
+</p>
+<h2><a name="Brief_Information"></a><span class="mw-headline">Brief Information</span></h2>
+<p>Create summary data worksheet for data table plotting
+</p>
+<h2><a name="Additional_Information"></a><span class="mw-headline">Additional Information</span></h2>
+<p>Minimum Origin Version Required: 2026b
+</p>
+<h2><a name="Command_Line_Usage"></a><span class="mw-headline">Command Line Usage</span></h2>
+<p><code>
+1. dt2w agg:=2;
+</p><p>2. dt2w agg:=1 err:=2 count:=1;
+</p><p>3. dt2w -r 1 agg:=2 range:=aa$;
+</code>
+</p>
+<h2><a name="Variables"></a><span class="mw-headline">Variables</span></h2>
+<table class="xfvar">
+<tr>
+<th width="8%">Display<br />Name
+</th>
+<th width="8%">Variable<br />Name
+</th>
+<th width="8%">I/O<br />and<br />Type
+</th>
+<th width="8%">Default<br />Value
+</th>
+<th>Description
+</th></tr>
+<tr>
+<td>Input Worksheet
+</td>
+<td>iw
+</td>
+<td>
+<p>Input
+</p><p>Worksheet
+</p>
+</td>
+<td> <center>&lt;active&gt;</center>
+</td>
+<td> Specify the input data table worksheet. By default, the active worksheet is used.
+</td></tr>
+<tr>
+<td>Value As
+</td>
+<td>agg
+</td>
+<td>
+<p>Input
+</p><p>int
+</p>
+</td>
+<td> <center>0</center>
+</td>
+<td> Specify the summary statistic for the Y values. <i>Option list:</i>
+<ul><li><i>0=Mean</i></li></ul>
+<dl><dd>Output the mean of replicates in each group.</dd></dl>
+<ul><li><i>1=Median</i></li></ul>
+<dl><dd>Output the median of replicates in each group.</dd></dl>
+<ul><li><i>2=Geometric Mean</i></li></ul>
+<dl><dd>Output the geometric mean of replicates in each group.</dd></dl>
+<ul><li><i>3=Harmonic Mean</i></li></ul>
+<dl><dd>Output the harmonic mean of replicates in each group.</dd></dl>
+</td></tr>
+<tr>
+<td>Error
+</td>
+<td>err
+</td>
+<td>
+<p>Input
+</p><p>int
+</p>
+</td>
+<td> <center>1</center>
+</td>
+<td> Specify the error bar type for the summary values. <i>Option list:</i>
+<ul><li><i>0=Standard Deviation</i></li></ul>
+<dl><dd>The standard deviation of replicates in each group.</dd></dl>
+<ul><li><i>1=SEM</i></li></ul>
+<dl><dd>The standard error of mean.</dd></dl>
+<ul><li><i>2=95% CI</i></li></ul>
+<dl><dd>The 95% confidence interval of mean (Upper 95% CI - Lower 95% CI of Mean).</dd></dl>
+<ul><li><i>3=Range</i></li></ul>
+<dl><dd>The range of the data (Max - Min).</dd></dl>
+</td></tr>
+<tr>
+<td>Output N
+</td>
+<td>count
+</td>
+<td>
+<p>Input
+</p><p>int
+</p>
+</td>
+<td> <center>0</center>
+</td>
+<td> Specify whether to output the total number of replicates N as an additional column in the summary sheet. '<i>Option list</i>: 0=false, 1=true.
+</td></tr>
+<tr>
+<td>Activate Sheet
+</td>
+<td>active
+</td>
+<td>
+<p>Input
+</p><p>int
+</p>
+</td>
+<td> <center>1</center>
+</td>
+<td> Specify whether to activate the output summary sheet after the operation is done. <i>Option list:</i> 0=false, 1=true.
+</td></tr>
+<tr>
+<td>Output Worksheet
+</td>
+<td>ow
+</td>
+<td>
+<p>Output
+</p><p>Worksheet
+</p>
+</td>
+<td> <center>[&lt;input&gt;]&lt;new&gt;</center>
+</td>
+<td> Specify the output worksheet for the summary data. By default, a new sheet is created in the source workbook.
+</td></tr>
+<tr>
+<td>Plotting Range
+</td>
+<td>range
+</td>
+<td>
+<p>Output
+</p><p>string
+</p>
+</td>
+<td> <center></center>
+</td>
+<td> Returns the range of the output summary data, which can be used directly for plotting (e.g. with Scatter, Line, Line + Scatter, or Column charts).
+</td></tr>
+<tr>
+<td>No Err
+</td>
+<td>noerr
+</td>
+<td>
+<p>Input
+</p><p>int
+</p>
+</td>
+<td> <center>0</center>
+</td>
+<td> Specify whether to show the <b>Error</b> control in the dialog. <i>Option list</i>: 0=false, 1=true.
+</td></tr></table>
+<h2><a name="Description"></a><span class="mw-headline">Description</span></h2>
+<p>The dt2w X-Function creates a summary data worksheet for a XY data table, which is mainly used for plotting and performing fitting on summary data. The summary data is output to a "Summary Stats" worksheet.
+</p><p>Refer to <a class="external text" href="../../UserGuide/UserGuide/Data_Table.html#Summary_Data_.26_Plot_Summary_Data">this page</a> for more informatioin.
+</p>
+<h2><a name="Related_X-Functions"></a><span class="mw-headline">Related X-Functions</span></h2>
+<p><a href="../../XFunction/X-Function/Newtable.html" title="X-Function:Newtable">Newtable</a>
+</p>
+
+
+
+
+

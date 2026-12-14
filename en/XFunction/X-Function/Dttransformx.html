@@ -1,0 +1,227 @@
+<h1 class="firstHeading">2.2.3.20 dttransformx</h1><p><br />
+</p>
+<div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1 tocsection-1"><a href="#Menu_Information"><span class="tocnumber">1</span> <span class="toctext">Menu Information</span></a></li>
+<li class="toclevel-1 tocsection-2"><a href="#Brief_Information"><span class="tocnumber">2</span> <span class="toctext">Brief Information</span></a></li>
+<li class="toclevel-1 tocsection-3"><a href="#Additional_Information"><span class="tocnumber">3</span> <span class="toctext">Additional Information</span></a></li>
+<li class="toclevel-1 tocsection-4"><a href="#Command_Line_Usage"><span class="tocnumber">4</span> <span class="toctext">Command Line Usage</span></a></li>
+<li class="toclevel-1 tocsection-5"><a href="#X-Function_Execution_Options"><span class="tocnumber">5</span> <span class="toctext">X-Function Execution Options</span></a></li>
+<li class="toclevel-1 tocsection-6"><a href="#Variables"><span class="tocnumber">6</span> <span class="toctext">Variables</span></a></li>
+<li class="toclevel-1 tocsection-7"><a href="#Description"><span class="tocnumber">7</span> <span class="toctext">Description</span></a></li>
+<li class="toclevel-1 tocsection-8"><a href="#Related_X-Functions"><span class="tocnumber">8</span> <span class="toctext">Related X-Functions</span></a></li>
+</ul>
+</div>
+
+<h2><a name="Menu_Information"></a><span class="mw-headline">Menu Information</span></h2>
+<p>Transform X (No menu for this tool)
+</p>
+<h2><a name="Brief_Information"></a><span class="mw-headline">Brief Information</span></h2>
+<p>Transform Concentrations (X)
+</p>
+<h2><a name="Additional_Information"></a><span class="mw-headline">Additional Information</span></h2>
+<p>Minimum Origin Version Required: Origin 2026b
+</p>
+<h2><a name="Command_Line_Usage"></a><span class="mw-headline">Command Line Usage</span></h2>
+<p><code>dttransformx -r 1 zero:=1 scale:=d sval:=100;</code>
+</p><p><code>dttransformx -r 1 zero:=1 zwith:=1E-15 logtype:=two;</code>
+</p>
+<h2><a name="X-Function_Execution_Options"></a><span class="mw-headline">X-Function Execution Options</span></h2>
+<p><a class="external text" href="../../LabTalk/LabTalk/X-Function_Execution_Options.html">Please refer to the page for additional option switches when accessing the x-function from script</a>
+</p>
+<h2><a name="Variables"></a><span class="mw-headline">Variables</span></h2>
+<table class="xfvar">
+<tr>
+<th width="8%">Display<br />Name
+</th>
+<th width="8%">Variable<br />Name
+</th>
+<th width="8%">I/O<br />and<br />Type
+</th>
+<th width="8%">Default<br />Value
+</th>
+<th>Description
+</th></tr>
+<tr>
+<td>Input Worksheet
+</td>
+<td>iw
+</td>
+<td>
+<p>Input
+</p><p>Worksheet
+</p>
+</td>
+<td> <center>&lt;active&gt;</center>
+</td>
+<td> Specifies the input data range.
+</td></tr>
+<tr>
+<td>Replace X=0 with different value
+</td>
+<td>zero
+</td>
+<td>
+<p>Input
+</p><p>int
+</p>
+</td>
+<td> <center>0</center>
+</td>
+<td> If X contains zero concentrations (e.g., vehicle controls), it can substitute "0" with a specified small value. Required before log transformation, as log(0) is undefined.
+<p>Option list:
+</p>
+<ul><li> <i>0=false</i>: Not replace </li>
+<li> <i>1=true</i>: Replace X=0 value</li></ul>
+</td></tr>
+<tr>
+<td>Value to Replace X=0
+</td>
+<td>zwith
+</td>
+<td>
+<p>Input
+</p><p>double
+</p>
+</td>
+<td> <center>1E-16</center>
+</td>
+<td> When <b>zero:=1</b> <i>(Replace X=0 value)</i>, specifies the replacement value
+</td></tr>
+<tr>
+<td>Change Units
+</td>
+<td>scale
+</td>
+<td>
+<p>Input
+</p><p>int
+</p>
+</td>
+<td> <center>0</center>
+</td>
+<td> Convert concentration units by multiplication or division.
+<p>Option list:
+</p>
+<ul><li> <i>0:n</i>:
+<dl><dd>None, no units conversion</dd></dl></li>
+<li> <i>1:m</i>
+<dl><dd>Multiply, you can specifies the factor as  <b>sval</b> variable</dd></dl></li>
+<li> <i>2:d</i>
+<dl><dd>Divide, you can specifies the value for dividing.</dd></dl></li></ul>
+</td></tr>
+<tr>
+<td>Constant to Apply
+</td>
+<td>sval
+</td>
+<td>
+<p>Input
+</p><p>double
+</p>
+</td>
+<td> <center>1</center>
+</td>
+<td> Specifies the factor, when <b>scale:=1</b> (<i>Multiply</i>). <br /> Specifies the value, when <b>scale:=2</b> (<i>Divide</i>).
+</td></tr>
+<tr>
+<td>Transform to Logarithms
+</td>
+<td>takelog
+</td>
+<td>
+<p>Input
+</p><p>int
+</p>
+</td>
+<td> <center>1</center>
+</td>
+<td> Specifies whether to convert linear X values to log scale for sigmoidal curve fitting.
+<p>Option list:
+</p>
+<ul><li> <i>0:false</i>: Not convert</li>
+<li> <i>1:true</i>: Convert</li></ul>
+</td></tr>
+<tr>
+<td>Base of Log
+</td>
+<td>logtype
+</td>
+<td>
+<p>Input
+</p><p>int
+</p>
+</td>
+<td> <center>0</center>
+</td>
+<td> If <b>takelog:=1</b> <i>(Convert)</i>, specifies the logarithm.
+<p>Option list:
+</p>
+<ul><li> <i>0:dec</i>:
+<dl><dd>log10 (base 10)</dd></dl></li>
+<li> <i>1:ln</i>
+<dl><dd>ln (base e)</dd></dl></li>
+<li> <i>2:two</i>
+<dl><dd>log2 (base 2)</dd></dl></li></ul>
+</td></tr>
+<tr>
+<td>
+</td>
+<td>hidden
+</td>
+<td>
+<p>Input
+</p><p>int
+</p>
+</td>
+<td> <center>0</center>
+</td>
+<td> Specify whether to create a hidden worksheet to store the copied data.
+<p>Option list:
+</p>
+<ul><li> <i>0:false</i>: Not create a hidden worksheet</li>
+<li> <i>1:true</i>: Create a hidden worksheet</li></ul>
+</td></tr>
+<tr>
+<td>
+</td>
+<td>activate
+</td>
+<td>
+<p>Input
+</p><p>int
+</p>
+</td>
+<td> <center>1</center>
+</td>
+<td> Specify whether to active the output worksheet if this worksheet is not a new one. Checked (value=1) for active and unchecked (value=0) for not.
+<p>Option list:
+</p>
+<ul><li> <i>0:false</i>: Not Active</li>
+<li> <i>1:true</i>: Active</li></ul>
+</td></tr>
+<tr>
+<td>Ouptut Data Table
+</td>
+<td>ow
+</td>
+<td>
+<p>Output
+</p><p>Worksheet
+</p>
+</td>
+<td> <center>&lt;new&gt;</center>
+</td>
+<td> Specifies the output data table. By default, it will output to a new sheet in the source workbook.
+</td></tr></table>
+<h2><a name="Description"></a><span class="mw-headline">Description</span></h2>
+<p>Transform concentration values (X data) for dose-response analysis. This is typically a required preprocessing step for sigmoidal dose-response curve fitting.
+</p>
+<h2><a name="Related_X-Functions"></a><span class="mw-headline">Related X-Functions</span></h2>
+<p><a href="../../XFunction/X-Function/Newtable.html" title="X-Function:Newtable">Nnwtable</a>, <a href="../../XFunction/X-Function/Dt2w.html" title="X-Function:Dt2w">dt2w</a>
+</p>
+
+
+
+
+

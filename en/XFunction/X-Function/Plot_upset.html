@@ -1,0 +1,332 @@
+<h1 class="firstHeading">2.10.25 plot_upset</h1><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1 tocsection-1"><a href="#Menu_Information"><span class="tocnumber">1</span> <span class="toctext">Menu Information</span></a></li>
+<li class="toclevel-1 tocsection-2"><a href="#Brief_Information"><span class="tocnumber">2</span> <span class="toctext">Brief Information</span></a></li>
+<li class="toclevel-1 tocsection-3"><a href="#Additional_Information"><span class="tocnumber">3</span> <span class="toctext">Additional Information</span></a></li>
+<li class="toclevel-1 tocsection-4"><a href="#Command_Line_Usage"><span class="tocnumber">4</span> <span class="toctext">Command Line Usage</span></a></li>
+<li class="toclevel-1 tocsection-5"><a href="#Variables"><span class="tocnumber">5</span> <span class="toctext">Variables</span></a></li>
+<li class="toclevel-1 tocsection-6"><a href="#Description"><span class="tocnumber">6</span> <span class="toctext">Description</span></a></li>
+</ul>
+</div>
+
+<h2><a name="Menu_Information"></a><span class="mw-headline">Menu Information</span></h2>
+<p>Plot &gt; Categorical: UpSet Plot 
+</p>
+<h2><a name="Brief_Information"></a><span class="mw-headline">Brief Information</span></h2>
+<p>Create an UpSet plot.
+</p>
+<h2><a name="Additional_Information"></a><span class="mw-headline">Additional Information</span></h2>
+<p>Minimum Origin Version Required: 2027
+</p>
+<h2><a name="Command_Line_Usage"></a><span class="mw-headline">Command Line Usage</span></h2>
+<p><code>
+plot_upset -r 2 layout:=horizontal sortby1:=auto sortby2:=auto;
+</code>
+</p>
+<h2><a name="Variables"></a><span class="mw-headline">Variables</span></h2>
+<table class="xfvar">
+<tr>
+<th width="8%">Display<br />Name
+</th>
+<th width="8%">Variable<br />Name
+</th>
+<th width="8%">I/O<br />and<br />Type
+</th>
+<th width="8%">Default<br />Value
+</th>
+<th>Description
+</th></tr>
+<tr>
+<td>Input Data Type
+</td>
+<td>type
+</td>
+<td>
+<p>Input
+</p><p>int
+</p>
+</td>
+<td> <center>2</center>
+</td>
+<td> Select the input data type to plot the UpSet plot:
+<p>Option list:
+</p>
+<ul><li><b>Raw(Delimited):</b>Stores the relationships of multiple sets in a single column with delimiters. With this type selected, the option Delimiter will appear to let you choose the delimiter to seperate the sets. </li>
+<li><b>Raw(Categorical):</b>Stores the relationships of multiple sets into multiple predefined categorical columns. Each column represents a distinct attribute, and each category value is treated as a set. </li>
+<li><b>Raw(Binary):</b>Represents the relationships of multiple sets as binary values and stores the binary values into different columns for different sets. </li>
+<li><b>Summarized:</b>Summarizes the binary values of relationships and stores the aggregated count data into a column. </li></ul>
+</td></tr>
+<tr>
+<td>Input Data
+</td>
+<td>irng
+</td>
+<td>
+<p>Input
+</p><p>Range
+</p>
+</td>
+<td> <center>&lt;active&gt;</center>
+</td>
+<td> Select the input data according to the data type you chosen.
+</td></tr>
+<tr>
+<td>Delimiter
+</td>
+<td>delimiter
+</td>
+<td>
+<p>Input
+</p><p>int
+</p>
+</td>
+<td> <center>0</center>
+</td>
+<td> When you chose Raw(Delimited) for Input Data Type, you can select a delimiter to seperate the sets.
+</td></tr>
+<tr>
+<td>Aggregation
+</td>
+<td>aggregate
+</td>
+<td>
+<p>Input
+</p><p>int
+</p>
+</td>
+<td> <center>5</center>
+</td>
+<td> Choose a statistical value for aggregating data. If Count is unchosen, you have to choose another column to summarize.
+</td></tr>
+<tr>
+<td>Aggregate by
+</td>
+<td>base
+</td>
+<td>
+<p>Input
+</p><p>Range
+</p>
+</td>
+<td> <center></center>
+</td>
+<td> Select a data column to calculate the aggregated statistical values.
+</td></tr>
+<tr>
+<td>Group
+</td>
+<td>group
+</td>
+<td>
+<p>Input
+</p><p>Range
+</p>
+</td>
+<td> <center>&lt;optional&gt;</center>
+</td>
+<td> Choose a categorical column to subgroup the aggregated intersection data.
+</td></tr>
+<tr>
+<td>Stack
+</td>
+<td>stack
+</td>
+<td>
+<p>Input
+</p><p>int
+</p>
+</td>
+<td> <center>&lt;unassigned&gt;</center>
+</td>
+<td> Choose how to present the subgrouped data in the column plot of intersection.
+</td></tr>
+<tr>
+<td>Layout
+</td>
+<td>layout
+</td>
+<td>
+<p>Input
+</p><p>int
+</p>
+</td>
+<td> <center>&lt;unassigned&gt;</center>
+</td>
+<td> Specify how to arrange the column/bar charts and dot plot.
+</td></tr>
+<tr>
+<td>Template
+</td>
+<td>template
+</td>
+<td>
+<p>Input
+</p><p>string
+</p>
+</td>
+<td> <center>&lt;auto&gt;</center>
+</td>
+<td> By default, the built-in template has been selected, you can uncheck Auto to choose a user-defiend template.
+</td></tr>
+<tr>
+<td>Output Intersection Summary
+</td>
+<td>rd1
+</td>
+<td>
+<p>Output
+</p><p>ReportData
+</p>
+</td>
+<td> <center>&lt;optional&gt;</center>
+</td>
+<td> Specify whether output the intersection summary data into a new sheet.
+</td></tr>
+<tr>
+<td>Output Data
+</td>
+<td>rd2
+</td>
+<td>
+<p>Output
+</p><p>ReportData
+</p>
+</td>
+<td> <center>[&lt;input&gt;]&lt;new&gt;</center>
+</td>
+<td> Specify where the output data be output.
+</td></tr>
+<tr>
+<td>Sort Intersections by
+</td>
+<td>sortby1
+</td>
+<td>
+<p>Input
+</p><p>int
+</p>
+</td>
+<td> <center>&lt;unassigned&gt;</center>
+</td>
+<td> Specify how to sort the intersections.
+</td></tr>
+<tr>
+<td>Intersection Order
+</td>
+<td>order1
+</td>
+<td>
+<p>Input
+</p><p>int
+</p>
+</td>
+<td> <center>&lt;unassigned&gt;</center>
+</td>
+<td> Choose the order you prefer.
+</td></tr>
+<tr>
+<td>Sort Sets by
+</td>
+<td>sortby2
+</td>
+<td>
+<p>Input
+</p><p>int
+</p>
+</td>
+<td> <center>&lt;unassigned&gt;</center>
+</td>
+<td> Specify how to sort the sets.
+</td></tr>
+<tr>
+<td>Set Order
+</td>
+<td>order2
+</td>
+<td>
+<p>Input
+</p><p>int
+</p>
+</td>
+<td> <center>&lt;unassigned&gt;</center>
+</td>
+<td> Choose the order you prefer.
+</td></tr>
+<tr>
+<td>Hide Empty Intersections
+</td>
+<td>hideempty
+</td>
+<td>
+<p>Input
+</p><p>int
+</p>
+</td>
+<td> <center>1</center>
+</td>
+<td> Specify whether to hide the empty intersections.
+</td></tr>
+<tr>
+<td>Hide No-Set Intersection
+</td>
+<td>hidenoset
+</td>
+<td>
+<p>Input
+</p><p>int
+</p>
+</td>
+<td> <center>0</center>
+</td>
+<td> Specify whether show the items that belong to none of the displayed sets (degree 0).
+</td></tr>
+<tr>
+<td>Advanced
+</td>
+<td>filter
+</td>
+<td>
+<p>Input
+</p><p>TreeNode
+</p>
+</td>
+<td> <center></center>
+</td>
+<td> You can use Value, Degree or/and Top N option to filter the intersections.
+</td></tr>
+<tr>
+<td>Number of Additional Plots
+</td>
+<td>capnum
+</td>
+<td>
+<p>Input
+</p><p>int
+</p>
+</td>
+<td> <center>0</center>
+</td>
+<td> Choose how many additional plots you want to add. The maximum is 2.
+</td></tr>
+<tr>
+<td>Additional Plot #
+</td>
+<td>cap1
+</td>
+<td>
+<p>Input
+</p><p>TreeNode
+</p>
+</td>
+<td> <center>&lt;unassigned&gt;</center>
+</td>
+<td> Select the plot data for additional plots and choose the plot type you desired.
+</td></tr></table>
+<h2><a name="Description"></a><span class="mw-headline">Description</span></h2>
+<p>An UpSet plot is a visualization method used to display data involving more than three intersecting sets. UpSet visualizes intersections using a matrix: the rows correspond to the individual sets and the columns to the intersections between them (or vice versa), while the sizes of the sets and intersections are represented by bar charts.
+</p>
+
+
+
+
+

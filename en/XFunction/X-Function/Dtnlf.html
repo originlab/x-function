@@ -1,0 +1,149 @@
+<h1 class="firstHeading">2.2.3.17 dtnlf</h1><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1 tocsection-1"><a href="#Menu_Information"><span class="tocnumber">1</span> <span class="toctext">Menu Information</span></a></li>
+<li class="toclevel-1 tocsection-2"><a href="#Brief_Information"><span class="tocnumber">2</span> <span class="toctext">Brief Information</span></a></li>
+<li class="toclevel-1 tocsection-3"><a href="#Additional_Information"><span class="tocnumber">3</span> <span class="toctext">Additional Information</span></a></li>
+<li class="toclevel-1 tocsection-4"><a href="#Command_Line_Usage"><span class="tocnumber">4</span> <span class="toctext">Command Line Usage</span></a></li>
+<li class="toclevel-1 tocsection-5"><a href="#Variables"><span class="tocnumber">5</span> <span class="toctext">Variables</span></a></li>
+<li class="toclevel-1 tocsection-6"><a href="#Description"><span class="tocnumber">6</span> <span class="toctext">Description</span></a></li>
+<li class="toclevel-1 tocsection-7"><a href="#Related_X-Functions"><span class="tocnumber">7</span> <span class="toctext">Related X-Functions</span></a></li>
+</ul>
+</div>
+
+<h2><a name="Menu_Information"></a><span class="mw-headline">Menu Information</span></h2>
+<p>Nonlinear Regression (Click on the icon of an XY data table and select Nonlinear Fit) 
+</p>
+<h2><a name="Brief_Information"></a><span class="mw-headline">Brief Information</span></h2>
+<p>Launch the Nonlinear Curve Fit dialog
+</p>
+<h2><a name="Additional_Information"></a><span class="mw-headline">Additional Information</span></h2>
+<p>Minimum Origin Version Required: 2026b
+</p>
+<h2><a name="Command_Line_Usage"></a><span class="mw-headline">Command Line Usage</span></h2>
+<p><code>
+1. dtnlf cat:=20 func:=3 ec50:=1;
+</p><p>2. dtnlf cat:=20 func:=3 global:=1;
+</code>
+</p>
+<h2><a name="Variables"></a><span class="mw-headline">Variables</span></h2>
+<table class="xfvar">
+<tr>
+<th width="8%">Display<br />Name
+</th>
+<th width="8%">Variable<br />Name
+</th>
+<th width="8%">I/O<br />and<br />Type
+</th>
+<th width="8%">Default<br />Value
+</th>
+<th>Description
+</th></tr>
+<tr>
+<td>Category
+</td>
+<td>cat
+</td>
+<td>
+<p>Input
+</p><p>int
+</p>
+</td>
+<td> <center>0</center>
+</td>
+<td> Specify the category of the fitting function.
+</td></tr>
+<tr>
+<td>Function
+</td>
+<td>func
+</td>
+<td>
+<p>Input
+</p><p>int
+</p>
+</td>
+<td> <center>0</center>
+</td>
+<td> Specify the desired fitting functjion. Refer to <a class="external text" href="../../LabTalk/Script/LabTalk-Supported_Functions.html#Fitting_Functions">this function list</a> for detailed information.
+</td></tr>
+<tr>
+<td>Fitting Method
+</td>
+<td>mode
+</td>
+<td>
+<p>Input
+</p><p>int
+</p>
+</td>
+<td> <center>0</center>
+</td>
+<td> For <b>Raw Data</b> table, specify how to perform nonlinear fit, by using raw data or summary statistics. <i>Option list:</i>
+<ul><li><i>0 = Raw Data</i></li>
+<li><i>1 = Mean + SD</i> </li></ul>
+<dl><dd>Fit with Mean of each group and use SD as the weighting factor </dd></dl>
+<ul><li><i>2 = Mean + SEM'</i> </li></ul>
+<dl><dd>Fit with Mean of each group and use SEM as the weighting factor</dd></dl>
+<ul><li> <i>3 = Mean only</i></li></ul>
+<dl><dd>Fit with Mean of each group without weighting. </dd></dl>
+<p>If summary statistics is selected, a "Summary Stats" worksheet is automatically generated and used as input data.
+</p>
+</td></tr>
+<tr>
+<td>Global Fit
+</td>
+<td>global
+</td>
+<td>
+<p>Input
+</p><p>int
+</p>
+</td>
+<td> <center>0</center>
+</td>
+<td> Specify whether to perform global fit. <i>Option list</i>: 0 = false, 1 = true.
+<ul><li> Select this checkbox to share parameters in the fitting function across all datasets (groups), resulting in the same parameter values for all datasets. </li>
+<li> Clear it to fit each dataset independently and yield separate results for each dataset (while they are compiled into a single report).</li></ul>
+<p>Refer to <a class="external text" href="../../UserGuide/UserGuide/Global_fitting_with_parameter_sharing.html">this page</a> for details about <b>Global Fit</b>.
+</p>
+</td></tr>
+<tr>
+<td>Add EC50/IC50 Lines
+</td>
+<td>ec50
+</td>
+<td>
+<p>Input
+</p><p>int
+</p>
+</td>
+<td> <center>0</center>
+</td>
+<td> Whether to add EC50/IC50 reference lines to the fitted curve. <i>Option list:</i> 0 = false, 1 = true.
+</td></tr>
+<tr>
+<td>Remove Outliers (Robust Regression)
+</td>
+<td>outlier
+</td>
+<td>
+<p>Input
+</p><p>int
+</p>
+</td>
+<td> <center>0</center>
+</td>
+<td> Select this checkbox to remove the outliers when fitting the curve.<i>Option list:</i> 0 = false, 1 = true.
+</td></tr></table>
+<h2><a name="Description"></a><span class="mw-headline">Description</span></h2>
+<p>The dtnlf X-Function launch the <a class="external text" href="../../UserGuide/Category/The_NLFit_Dialog_Box.html">Nonlinear Curve Fit dialog</a> from the active XY data table. 
+</p><p>Refer to <a class="external text" href="../../UserGuide/UserGuide/Data_Table.html#Nonlinear_Fit">this page</a> for more information.
+</p>
+<h2><a name="Related_X-Functions"></a><span class="mw-headline">Related X-Functions</span></h2>
+<p><a href="../../XFunction/X-Function/Newtable.html" title="X-Function:Newtable">Newtable</a>, <a href="../../XFunction/X-Function/DtLR.html" title="X-Function:DtLR">dtLR</a>
+</p>
+
+
+
+
+

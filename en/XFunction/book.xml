@@ -127,6 +127,12 @@
           <page title="colslideshow" file="X-Function/Colslideshow.html" url="X-Function/ref/colslideshow" src="X-Function:Colslideshow"/>
           <page title="colsplit" file="X-Function/Colsplit.html" url="X-Function/ref/colsplit" src="X-Function:Colsplit"/>
           <page title="colswap" file="X-Function/Colswap.html" url="X-Function/ref/colswap" src="X-Function:Colswap"/>
+          <page title="dt2w" file="X-Function/Dt2w.html" url="X-Function/ref/dt2w" src="X-Function:Dt2w"/>
+          <page title="dtLR" file="X-Function/DtLR.html" url="X-Function/ref/dtLR" src="X-Function:DtLR"/>
+          <page title="dtnlf" file="X-Function/Dtnlf.html" url="X-Function/ref/dtnlf" src="X-Function:Dtnlf"/>
+          <page title="dtnormalize" file="X-Function/Dtnormalize.html" url="X-Function/ref/dtnormalize" src="X-Function:Dtnormalize"/>
+          <page title="dtstack" file="X-Function/Dtstack.html" url="X-Function/ref/dtstack" src="X-Function:Dtstack"/>
+          <page title="dttransformx" file="X-Function/Dttransformx.html" url="X-Function/ref/dttransformx" src="X-Function:Dttransformx"/>
           <page title="filltext" file="X-Function/Filltext.html" url="X-Function/ref/filltext" src="X-Function:Filltext"/>
           <page title="getresults" file="X-Function/Getresults.html" url="X-Function/ref/getresults" src="X-Function:Getresults"/>
           <page title="insertArrow" file="X-Function/InsertArrow.html" url="X-Function/ref/insertArrow" src="X-Function:InsertArrow"/>
@@ -527,6 +533,7 @@
         <page title="plot_prob" file="X-Function/Plot_prob.html" url="X-Function/ref/plot_prob" src="X-Function:Plot_prob"/>
         <page title="plot_rowwise" file="X-Function/Plot_rowwise.html" url="X-Function/ref/plot_rowwise" src="X-Function:Plot_rowwise"/>
         <page title="Plot_transpose_donut" file="X-Function/Plot_transpose_donut.html" url="X-Function/ref/Plot_transpose_donut" src="X-Function:Plot_transpose_donut"/>
+        <page title="plot_upset" file="X-Function/Plot_upset.html" url="X-Function/ref/plot_upset" src="X-Function:Plot_upset"/>
         <page title="plot_vari" file="X-Function/Plot_vari.html" url="X-Function/ref/plot_vari" src="X-Function:Plot_vari"/>
         <page title="plot_windrose" file="X-Function/Plot_windrose.html" url="X-Function/ref/plot_windrose" src="X-Function:Plot_windrose"/>
         <page title="plot_xyz3dstack" file="X-Function/Plot_xyz3dstack.html" url="X-Function/ref/plot_xyz3dstack" src="X-Function:Plot_xyz3dstack"/>
